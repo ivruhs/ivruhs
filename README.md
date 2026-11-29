@@ -31,6 +31,17 @@ I like turning hard ideas into things people can actually use: AI tools that rea
 
 <sub>Next.js 15 · Express · BullMQ · Redis · Tree-sitter · pgvector · Gemini</sub>
 
+### 🎯 [JobVector](https://github.com/ivruhs/JobVector) · resume vs job matcher · [live ↗](https://job-vector.vercel.app/)
+
+> Read your resume against a job posting, requirement by requirement.
+
+- **Requirement-to-evidence matching:** Gemini splits the posting into single requirements, and each one is matched to the resume line that proves it, using retrieval embeddings and cosine similarity
+- **Calibrated, not guessed:** I compared four embedding setups on hand-labelled requirements and picked the one that separated real matches perfectly (AUC 1.0, vs 0.95 for plain similarity)
+- **Built to survive the free tier:** a fallback chain across three Gemini models and a shared retry budget keep every analysis inside the serverless time limit, about 5 seconds in a typical run
+- **Secure by default:** httpOnly JWT sessions with token versioning, a CSRF guard, zod validation and ownership-scoped data, covered by 34 tests
+
+<sub>React 19 · Redux Toolkit Query · Express 5 · MongoDB · Gemini embeddings · Vercel</sub>
+
 ### 📊 [LeetCode Post-Mortem](https://github.com/ivruhs/lc_postmortem) · contest analytics · [live ↗](https://lc-postmortem.vercel.app/)
 
 > Replay your contest minute by minute and see exactly where the rank went.
