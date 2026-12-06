@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./card-dark.svg">
-  <img alt="Shubham Prasad (ivruhs): Maths & Computing at DA-IICT, part-time engineer at wundr.fun, LeetCode Knight" src="./card-light.svg" width="100%">
+  <img alt="Shubham Prasad (ivruhs): Maths & Computing at DA-IICT, software engineer at wundr.fun, LeetCode Knight" src="./card-light.svg" width="100%">
 </picture>
 
 <br/>
@@ -20,16 +20,16 @@ I like turning hard ideas into things people can actually use: AI tools that rea
 
 ## 🚀 Featured projects
 
-### 🌟 [Zenoryx](https://github.com/ivruhs/Zenoryx) · AI code assistant · [live ↗](https://zenoryx.vercel.app/)
+### 🌟 [Zenoryx](https://github.com/ivruhs/Zenoryx) · cited Q&A over any GitHub repo · [live ↗](https://zenoryx.vercel.app/)
 
-> Chat with any GitHub repository and understand a large codebase in minutes.
+> Ask a question about any GitHub repository and get an answer cited to the exact file and line.
 
-- **Repo-scale RAG:** code is split by its syntax tree with Tree-sitter, so every chunk is a whole function or class
-- **Semantic search** over those chunks with pgvector embeddings
-- **Background indexing** on BullMQ + Redis, so big repos never block the chat
-- AI explanations and repo insights from Gemini
+- **Repo-scale RAG:** code is split by its syntax tree with Tree-sitter across 6 languages, so every chunk is a whole function or class
+- **Hybrid retrieval:** pgvector cosine search over 3072-d Gemini embeddings, re-ranked for exact identifiers
+- **Runs at $0:** a quota-aware pool of 7 free-tier LLMs with per-model token buckets and failover
+- **No Redis:** a durable Postgres-backed job queue (atomic claims, exponential backoff, crash recovery) replaced BullMQ
 
-<sub>Next.js 15 · Express · BullMQ · Redis · Tree-sitter · pgvector · Gemini</sub>
+<sub>Next.js 15 · Express 5 · Prisma · Postgres + pgvector · Tree-sitter · Gemini · Groq</sub>
 
 ### 🎯 [JobVector](https://github.com/ivruhs/JobVector) · resume vs job matcher · [live ↗](https://job-vector.vercel.app/)
 
@@ -42,33 +42,36 @@ I like turning hard ideas into things people can actually use: AI tools that rea
 
 <sub>React 19 · Redux Toolkit Query · Express 5 · MongoDB · Gemini embeddings · Vercel</sub>
 
-### 📊 [LeetCode Post-Mortem](https://github.com/ivruhs/lc_postmortem) · contest analytics · [live ↗](https://lc-postmortem.vercel.app/)
+### 📊 [LeetCode Post-Mortem](https://github.com/ivruhs/lc_postmortem) · contest autopsy · [live ↗](https://lc-postmortem.vercel.app/)
 
 > Replay your contest minute by minute and see exactly where the rank went.
 
-- Processes **40,000+ submissions** into a rank trajectory in **O(N)**
-- A **"what if" rank simulator** on a binary-search analytics engine
-- A custom gzip pipeline that cut serverless costs by **85%**
+- **Exact ranks:** pulls the full leaderboard (~33,000 contestants) with a concurrent, resumable scraper, and reproduces all **20,587** scoring ranks of Weekly Contest 526 exactly
+- **Every mistake, priced:** each wrong answer and slow solve ranked by the exact places it cost
+- **Live what-if ranks** in the browser: a binary search over finish times sorted per score, O(log n) per scenario, which cut the payload from 1.4 MB to a few KB
+- **$0 hosting**
 
-<sub>Next.js · TypeScript · Upstash Redis</sub>
+<sub>Next.js 16 · React 19 · TypeScript · Tailwind CSS · Vitest</sub>
 
-### 🗄️ [CONCOURS](https://github.com/ivruhs/dbms_project_concours) · tournament management system
+### 🗄️ [CONCOURS](https://github.com/ivruhs/dbms_project_concours) · sports fest management system · [live ↗](https://dbms-demo.vercel.app/)
 
-> A sports tournament system where the database itself enforces the rules.
+> A sports fest system where the database itself enforces the rules.
 
-- **23 BCNF-compliant tables**, designed from scratch
-- Business rules held by **stored procedures, functions and triggers**, not app code
-- **Natural language → SQL**: ask a question in plain English, get the query back
-- Automated tournament scheduling
+- **23-table PostgreSQL schema normalized to BCNF**, designed from interviews with the DA-IICT sports committee
+- Role-based permissions, roster locks, a draft-to-published match workflow and audit trails on every match and score
+- Rules held by **PL/pgSQL triggers, functions and procedures**, not app code
+- **Natural language → SQL**: ask a question in plain English, get the query and the answer back
 
-<sub>PostgreSQL · PL/pgSQL · Next.js · AI</sub>
+<sub>PostgreSQL 15 · PL/pgSQL · Next.js · AI</sub>
 
-## 🎮 Part-time at [wundr.fun](https://wundr.fun)
+## 🎮 Software engineer at [wundr.fun](https://wundr.fun)
 
 Wundr is a mobile feed of tiny interactive games, each one leaving a single idea behind. The anti-doomscroll feed.
 
-- **Games:** I've made 30+ for the feed, like [Slice](https://wundr.fun/w/slice), [Galla](https://wundr.fun/w/galla), [Sikku](https://wundr.fun/w/sikku) and a [Diwali set](https://wundr.fun/c/diwali), some in real-time 3D with three.js
-- **Backend:** the system that ships new games without an app update (Postgres + a CDN, with versions and rollback), and work on the feed's recommendation engine
+- **One Door:** the content pipeline that moved every game card out of the app repo into Postgres and a CDN, with versioning, review, go-live, rollback and a post-deploy smoke test, so cards ship without a web or app release
+- **Feed recommender:** ordered the feed on launch day. New users start with a curated set of top games, then the feed adapts to how each person plays; one ranking engine shared by the web app, API and a simulator
+- **Sign-in and onboarding:** Google sign-in in a retro game-cartridge theme, live as the default sign-in on wundr.fun, plus the pre-launch security pass
+- **Games:** 30+ shipped to the live feed, like [Slice](https://wundr.fun/w/slice), [Galla](https://wundr.fun/w/galla), [Sikku](https://wundr.fun/w/sikku) and a [Diwali set](https://wundr.fun/c/diwali), some in real-time 3D with three.js. 60+ PRs merged
 - **App and share:** an Expo / React Native upgrade, and share videos rebuilt on WebCodecs
 
 <sub>TypeScript · React · Hono · Postgres · Expo · three.js · Playwright</sub>
@@ -86,8 +89,9 @@ Wundr is a mobile feed of tiny interactive games, each one leaving a single idea
 
 | | |
 |:-:|---|
-| 🏆 | **Google Big Code**, Round 2 qualifier (top 1500 in India) |
-| ⭐ | **LeetCode Knight**: 1850+ rating, 600+ problems solved |
+| 🏆 | **Google Big Code**, Round 2 qualifier (top 1,500 nationwide) |
+| 🥈 | **Flipkart GRiD 8.0**, national semi-finalist |
+| ⭐ | **LeetCode Knight**: 1900+ rating (top 5%), 900+ problems solved |
 | 👨‍💻 | **Core member**, Microsoft Student Technical Club (MSTC) |
 | 🎯 | **JEE Main** AIR 8,668 · **JEE Advanced** AIR 13,830 |
 
